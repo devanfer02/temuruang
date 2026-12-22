@@ -19,6 +19,10 @@ run:
 dev:
 	dotnet watch run
 
+.PHONY: restore
+restore:
+	dotnet restore
+
 .PHONY: build
 build: restore
 	dotnet build

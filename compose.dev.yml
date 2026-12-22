@@ -1,0 +1,16 @@
+# Local dev dependencies only. The api and web run on the host (see Makefile).
+name: temuruang-dev
+services:
+  db:
+    image: postgres:16.2
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: temuruang
+    ports:
+      - "5432:5432"
+    volumes:
+      - temuruang-dev-data:/var/lib/postgresql/data
+
+volumes:
+  temuruang-dev-data:
