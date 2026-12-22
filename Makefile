@@ -4,6 +4,11 @@
 
 WEB_ENV := web/.env
 
+# Override when 5432 is taken by a local postgres: make dev DB_PORT=55432
+DB_PORT ?= 5432
+export DB_PORT
+export ConnectionStrings__default = Host=localhost;Port=$(DB_PORT);Database=temuruang;Username=postgres;Password=postgres
+
 .PHONY: help setup dev dev-api dev-web db-up db-down migrate build
 
 help:
@@ -22,7 +27,7 @@ setup:
 	cd api && dotnet restore
 
 db-up:
-	docker compose -f compose.dev.yml up -d
+	docker compose -f compose.dev.yml up -d --wait
 
 db-down:
 	docker compose -f compose.dev.yml down
