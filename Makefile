@@ -33,7 +33,7 @@ db-down:
 	docker compose -f compose.dev.yml down
 
 dev: db-up
-	@trap 'kill 0' INT TERM; \
+	@trap 'trap - INT TERM; kill 0' INT TERM; \
 	$(MAKE) dev-api & \
 	$(MAKE) dev-web & \
 	wait
